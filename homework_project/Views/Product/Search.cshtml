@@ -1,0 +1,60 @@
+@model homework_project.Models.SearchViewModel
+
+<div class="page">
+
+    <div class="page-header">
+        <h1>Пошук продуктів</h1>
+    </div>
+
+    <div class="card">
+
+        <form asp-action="Search">
+
+            <div class="search-bar">
+
+                <input name="query"
+                       value="@Model.Query"
+                       class="form-control"
+                       placeholder="Введіть назву продукту" />
+
+                <button class="btn btn-primary">
+                    Пошук
+                </button>
+
+            </div>
+
+        </form>
+
+    </div>
+
+    @if (Model.Results != null && Model.Results.Any())
+    {
+
+        <div class="card">
+
+            @foreach (var p in Model.Results)
+            {
+
+                <div style="padding:10px 0;border-bottom:1px solid #eee">
+
+                    <h3>@p.Name</h3>
+
+                    <p>
+                        <span class="badge badge-blue">@p.Category</span>
+                    </p>
+
+                    <p>@p.Price.ToString("N0") грн</p>
+
+                    <a href="/Product/Delete/@p.Id" class="btn btn-danger btn-sm">
+                        Видалити
+                    </a>
+
+                </div>
+
+            }
+
+        </div>
+
+    }
+
+</div>

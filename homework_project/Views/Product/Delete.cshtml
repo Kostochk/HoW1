@@ -1,0 +1,51 @@
+@model homework_project.Models.Product
+
+<div class="page">
+
+    <div class="page-header">
+        <h1>Видалення продукту</h1>
+        <p>Перевірте дані перед видаленням</p>
+    </div>
+
+    <div class="card">
+
+        <h2>@Model.Name</h2>
+
+        <p>
+            Категорія:
+            <span class="badge badge-blue">@Model.Category</span>
+        </p>
+
+        <p>Ціна: <b>@Model.Price.ToString("N0") грн</b></p>
+
+        <p>На складі: <b>@Model.Stock шт</b></p>
+
+        <p>Дата: @Model.CreatedAt.ToString("dd.MM.yyyy")</p>
+
+        @if (!string.IsNullOrEmpty(Model.Description))
+        {
+            <p>@Model.Description</p>
+        }
+
+        <div class="danger-zone">
+
+            <form asp-action="DeleteConfirmed" method="post">
+
+                @Html.AntiForgeryToken()
+
+                <input type="hidden" name="id" value="@Model.Id" />
+
+                <button class="btn btn-danger">
+                    Підтвердити видалення
+                </button>
+
+                <a href="/Product/Index" class="btn btn-secondary">
+                    Скасувати
+                </a>
+
+            </form>
+
+        </div>
+
+    </div>
+</div>
